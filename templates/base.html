@@ -1,0 +1,183 @@
+<html>
+	<head>
+		<title>Poll app By Siddhesh</title>
+		<style>
+* {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(to right, #ff9966, #ff5e62);
+    color: #333;
+    padding: 2vw; /* You can reduce this if necessary */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Change this from center to flex-start for better placement */
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%; /* Increase the width to make the content bigger */
+    max-width: 1200px; /* Set a max-width to ensure it doesn't get too wide */
+}
+
+.nav {
+    background-color: #222;
+    padding: 1vw;
+    margin-bottom: 2vw;
+    border-radius: 8px;
+}
+
+.nav a {
+    color: #fff;
+    text-decoration: none;
+    margin: 1.5vw;
+    font-weight: bold;
+    font-size: 1.2rem;
+    transition: color 0.3s;
+}
+
+.nav a:hover {
+    color: #ffcc00;
+}
+
+h1, h2 {
+    margin-bottom: 1vw;
+}
+
+.poll-box {
+    background: white;
+    padding: 1.5vw;
+    margin-bottom: 2vw;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.poll-box a {
+    display: inline-block;
+    margin-top: 1vw;
+    margin-right: 1vw;
+    padding: 0.5vw 1.2vw;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    color: white;
+    background-color: #333;
+    transition: background-color 0.3s;
+}
+
+.poll-box a:hover {
+    background-color: #555;
+}
+
+form {
+    background-color: #fff;
+    padding: 2vw;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2vw;
+}
+
+form input[type="text"], form textarea {
+    width: 90%;
+    padding: 1vw;
+    margin: 1vw 0;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+form button {
+    background-color: #28a745;
+    color: white;
+    padding: 0.7vw 2vw;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+form button:hover {
+    background-color: #218838;
+}
+
+.poll-result {
+    margin-bottom: 1.5vw;
+    padding: 1.5vw;
+    background: #f4f4f4;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.poll-option {
+    margin-bottom: 1vw;
+}
+
+.option-text {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.vote-count {
+    color: #555;
+    font-size: 1rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #ddd;
+    border-radius: 5px;
+    margin-top: 1vw;
+}
+
+.progress {
+    height: 100%;
+    background-color: #28a745;
+    transition: width 0.3s;
+}
+
+.back-link {
+    text-align: center;
+    margin-top: 1vw;
+}
+
+.back-link a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #ff5e62;
+    font-size: 1.1rem;
+    transition: color 0.3s;
+}
+
+.back-link a:hover {
+    color: #ff9966;
+}
+
+
+.message {
+    margin-top: 1vw;
+    font-weight: bold;
+    color: #007bff;
+}
+
+		</style>
+		
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	</head>
+	<body>
+		<center>
+			<div class = "nav">
+				<a href = "{% url 'home' %}">Home Page</a>
+				<a href = "{% url 'create' %}">Create Poll</a>
+			</div>
+				{% block content %}
+				{% endblock %}
+		</center>
+	</body>
+</html>

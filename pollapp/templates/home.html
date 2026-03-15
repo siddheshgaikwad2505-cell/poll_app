@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1>Available Polls</h1>
+
+{% for d in data %}
+    
+<div style="margin: 2vw; padding: 1vw; background: white; border-radius: 10px;">
+    <h2>{{ d.question }}</h2>
+    <a href="{% url 'vote' i=d.id %}" style="padding: 0.5vw 1vw; background: green; color: white; border-radius: 5px; text-decoration: none;">Vote</a>
+    <a href="{% url 'result' i=d.id %}" style="padding: 0.5vw 1vw; background: blue; color: white; border-radius: 5px; text-decoration: none;">View Result</a>
+    <a href="{% url 'delete' i=d.id %}" style="padding: 0.5vw 1vw; background: red; color: white; border-radius: 5px; text-decoration: none;">Delete</a>
+</div>
+{% empty %}
+    <p>No polls available.</p>
+{% endfor %}
+
+{% endblock %}
+
+

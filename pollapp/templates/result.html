@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="container">
+        <h1>Poll Results for: {{ data.question }}</h1>
+
+        <!-- Option 1 -->
+        <div class="poll-result">
+            <p class="option-text">Option 1: {{ data.op1 }}</p>
+            <p class="vote-count">Votes: {{ data.op1c }}</p>
+        </div>
+
+        <!-- Option 2 -->
+        <div class="poll-result">
+            <p class="option-text">Option 2: {{ data.op2 }}</p>
+            <p class="vote-count">Votes: {{ data.op2c }}</p>
+        </div>
+
+        <!-- Option 3 -->
+        <div class="poll-result">
+            <p class="option-text">Option 3: {{ data.op3 }}</p>
+            <p class="vote-count">Votes: {{ data.op3c }}</p>
+        </div>
+
+        <div class="back-link">
+            <a href="{% url 'home' %}">Back to Home</a>
+        </div>
+    </div>
+{% endblock %}
